@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1a">
+  <meta name="description" content="怎么把大象放进冰箱？一个雾蓝终端风格的网页小游戏，输入 start 开始。">
+  <title>怎么把大象放进冰箱 · 雾蓝终端</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1a'/%3E%3Ctext x='32' y='42' font-size='27' text-anchor='middle' fill='%237da1de' font-family='monospace' font-weight='bold'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('elephant-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        if (savedTheme === 'light') {
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute('content', '#ffffff');
+        }
+      }
+    } catch (e) {}
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="crt">
+    <main class="window">
+      <header class="titlebar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="titlebar-title">elephant@fridge: ~/fridge</span>
+        <span class="titlebar-right">
+          <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换雾蓝主题明暗">◐ 雾蓝 · 深色</button>
+        </span>
+      </header>
+
+      <section class="screen" id="screen" aria-label="终端">
+        <div class="output" id="output" role="log" aria-live="polite">
+          <header class="hero">
+            <div class="mascot" id="mascot" aria-hidden="true"></div>
+            <div class="hero-main">
+              <p class="hero-kicker"><span class="diamond" aria-hidden="true">◆</span> ELEPHANT-IN-THE-FRIDGE <span class="ver">v2.0</span></p>
+              <div class="wordmark" id="wordmark" aria-hidden="true"></div>
+              <h1 class="hero-title">怎么把大象放进冰箱</h1>
+              <p class="hero-tagline">把大象放进冰箱，是道关于顺序的哲学题。</p>
+            </div>
+          </header>
+
+          <div class="line">
+            <span class="tag ai">[A:]</span>
+            <span class="body">Hi!这是一个简单小游戏 请输入 start 回车确认 开始游戏。</span>
+          </div>
+        </div>
+
+        <div class="composer">
+          <form class="prompt" id="form" autocomplete="off" novalidate>
+            <label class="ps1" for="cmd" aria-hidden="true">❯</label>
+            <input class="cmd" id="cmd" name="cmd" type="text" maxlength="64"
+                   placeholder="说点什么，或输入指令后回车…"
+                   autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"
+                   enterkeyhint="send" aria-label="输入指令">
+          </form>
+          <div class="prompt-hint" aria-hidden="true">
+            <span><b>Enter</b> 发送</span>
+            <span><b>↑</b> <b>↓</b> 历史</span>
+            <span><b>start</b> 开始</span>
+            <span><b>help</b> 指令</span>
+            <span><b>theme</b> 换肤</span>
+          </div>
+        </div>
+
+        <footer class="statusbar" aria-hidden="true">
+          <span class="sb-item sb-brand"><i class="sb-dot"></i>雾蓝终端</span>
+          <span class="sb-item sb-right" id="sb-theme">深色主题</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

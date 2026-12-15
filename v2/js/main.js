@@ -1,6 +1,7 @@
 /* 怎么把大象放进冰箱 · 雾蓝终端
  * 原版：github.com/ruohanL/PutAnElephantInTheRefrigerator
  * 无依赖重写；视觉语言参考开源插件 dsh-TUI（DeepSeek Harness TUI）的 Mist Blue 主题。
+ * 字体：JetBrains Mono（终端正文）与 Press Start 2P（像素字标），均为 SIL OFL 1.1。
  */
 (function () {
   'use strict';
@@ -82,65 +83,6 @@
     host.innerHTML =
       '<svg viewBox="0 0 28 ' + MASCOT.length + '" xmlns="http://www.w3.org/2000/svg" ' +
       'shape-rendering="crispEdges" focusable="false">' + svg + '</svg>';
-  }
-
-  /* 5 x 7 像素字形 */
-  var GLYPHS = {
-    'E': ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
-    'L': ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
-    'P': ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
-    'H': ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
-    'A': ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
-    'N': ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'],
-    'T': ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
-    'I': ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '#####'],
-    'F': ['#####', '#....', '#....', '####.', '#....', '#....', '#....'],
-    'R': ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
-    'D': ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
-    'G': ['.###.', '#...#', '#....', '#.###', '#...#', '#...#', '.###.'],
-    ' ': ['.....', '.....', '.....', '.....', '.....', '.....', '.....']
-  };
-
-  function wordPath(text, ox, oy) {
-    var d = '';
-    for (var i = 0; i < text.length; i++) {
-      var glyph = GLYPHS[text.charAt(i)];
-      if (!glyph) {
-        continue;
-      }
-      for (var y = 0; y < 7; y++) {
-        var row = glyph[y];
-        for (var x = 0; x < 5; x++) {
-          if (row.charAt(x) === '#') {
-            d += 'M' + (ox + i * 6 + x) + ' ' + (oy + y) + 'h1v1h-1z';
-          }
-        }
-      }
-    }
-    return d;
-  }
-
-  function renderWordmark() {
-    var host = document.getElementById('wordmark');
-    if (!host) {
-      return;
-    }
-    var lineA = wordPath('ELEPHANT', 0, 0);
-    var lineB = wordPath('IN FRIDGE', 0, 9);
-    host.innerHTML =
-      '<svg viewBox="0 0 53 16" xmlns="http://www.w3.org/2000/svg" ' +
-      'shape-rendering="crispEdges" focusable="false" role="presentation">' +
-        '<defs>' +
-          '<linearGradient id="wm-grad-a" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" class="wm-stop-a1"/><stop offset="1" class="wm-stop-a2"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="wm-grad-b" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" class="wm-stop-b1"/><stop offset="1" class="wm-stop-b2"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-        '<path class="wm-a" fill="url(#wm-grad-a)" d="' + lineA + '"/>' +
-        '<path class="wm-b" fill="url(#wm-grad-b)" d="' + lineB + '"/>' +
-      '</svg>';
   }
 
   /* ============================================================
@@ -412,7 +354,6 @@
   /* ---------- 启动 ---------- */
 
   renderMascot();
-  renderWordmark();
 
   var finePointer = window.matchMedia &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;

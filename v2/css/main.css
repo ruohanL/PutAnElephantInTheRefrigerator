@@ -1,13 +1,31 @@
 /* ==========================================================================
    怎么把大象放进冰箱 · 雾蓝终端
    视觉语言参考开源插件 dsh-TUI（DeepSeek Harness TUI）的 Gentle Mist Blue 主题
+   字体：JetBrains Mono（正文 / 终端）、Press Start 2P（像素字标），均为 SIL OFL 1.1
    ========================================================================== */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("../fonts/press-start-2p-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   color-scheme: dark;
 
-  --font: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, "Cutive Mono",
+  --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
+  --font-pixel: "Press Start 2P", "JetBrains Mono", monospace;
 
   /* Gentle Mist Blue · dark */
   --bg-outer: #05070d;
@@ -47,11 +65,13 @@
   --px-eye: #0a1020;
   --px-rose: #d194ae;
 
-  /* 像素字标 */
-  --wm-a1: #9db9ff;
-  --wm-a2: #4d6bfe;
-  --wm-b1: #c9d8f6;
-  --wm-b2: #7da1de;
+  /* 流光字标（Mist Blue dark） */
+  --tw1-base: #5d80ff;
+  --tw1-mid: #a9c0ff;
+  --tw1-peak: #eef3ff;
+  --tw2-base: #2e3f78;
+  --tw2-mid: #5f7cd6;
+  --tw2-peak: #9db8ff;
 }
 
 html[data-theme="light"] {
@@ -85,10 +105,13 @@ html[data-theme="light"] {
   --focus-ring: rgba(63, 108, 196, .14);
   --window-shadow: 0 0 0 1px rgba(39, 71, 140, .06), 0 24px 70px rgba(39, 71, 140, .16);
 
-  --wm-a1: #5e88cc;
-  --wm-a2: #1e5feb;
-  --wm-b1: #7da1de;
-  --wm-b2: #3f6cc4;
+  /* 流光字标（Mist Blue light） */
+  --tw1-base: #4b6fff;
+  --tw1-mid: #93b0ff;
+  --tw1-peak: #ffffff;
+  --tw2-base: #c6d2f4;
+  --tw2-mid: #7ea0ee;
+  --tw2-peak: #3b53c2;
 }
 
 * {
@@ -314,25 +337,55 @@ body {
 
 .hero-kicker .ver {
   margin-left: 2px;
-  padding: 1px 7px;
+  padding: 3px 6px 2px;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: 4px;
   color: var(--dim);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .05em;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
 }
 
 .wordmark {
-  width: min(100%, 330px);
-  margin: 2px 0 10px;
+  width: min(100%, 336px);
+  margin: 4px 0 10px;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  line-height: 1.55;
+  user-select: none;
 }
 
-.wordmark svg {
+/* 流光字标：渐变背景裁剪到字形，一道高光从左向右扫过，第二行反向流动 */
+.wm-line {
   display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 0 18px rgba(77, 107, 254, .22));
+  width: fit-content;
+  padding: 0 .05em .08em 0;
+  font-size: clamp(19px, 3.3vw, 31px);
+  line-height: 1.5;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine-sweep 3.6s linear infinite;
+}
+
+.wm-line1 {
+  background-image: linear-gradient(100deg,
+    var(--tw1-base) 0%, var(--tw1-base) 34%,
+    var(--tw1-mid) 43%, var(--tw1-peak) 50%, var(--tw1-mid) 57%,
+    var(--tw1-base) 66%, var(--tw1-base) 100%);
+}
+
+.wm-line2 {
+  background-image: linear-gradient(100deg,
+    var(--tw2-base) 0%, var(--tw2-base) 34%,
+    var(--tw2-mid) 43%, var(--tw2-peak) 50%, var(--tw2-mid) 57%,
+    var(--tw2-base) 66%, var(--tw2-base) 100%);
+  animation-direction: reverse;
 }
 
 /* 像素大象配色 */
@@ -343,12 +396,6 @@ body {
 .mascot .px-w { fill: var(--px-white); }
 .mascot .px-k { fill: var(--px-eye); }
 .mascot .px-p { fill: var(--px-rose); }
-
-/* 像素字标渐变 */
-.wordmark .wm-stop-a1 { stop-color: var(--wm-a1); }
-.wordmark .wm-stop-a2 { stop-color: var(--wm-a2); }
-.wordmark .wm-stop-b1 { stop-color: var(--wm-b1); }
-.wordmark .wm-stop-b2 { stop-color: var(--wm-b2); }
 
 .hero-title {
   margin: 0 0 8px;
@@ -559,6 +606,11 @@ html[data-theme="light"] .hero-tagline {
   }
 }
 
+@keyframes shine-sweep {
+  0% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
 @keyframes punchIn {
   0% {
     opacity: 0;
@@ -685,5 +737,19 @@ html[data-theme="light"] .hero-tagline {
   .line,
   .line.is-punch .body {
     animation: none;
+  }
+
+  /* 关闭流光：改为静态可读的雾蓝配色 */
+  .wm-line {
+    animation: none;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .wm-line1 {
+    color: var(--tw1-base);
+  }
+
+  .wm-line2 {
+    color: var(--tw2-peak);
   }
 }
